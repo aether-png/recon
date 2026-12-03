@@ -4,7 +4,7 @@ Recon is an MCP guardrail for Northwind workplace process. It checks requests ag
 
 ## Demo
 
-![Friday block in Cursor](docs/friday-cursor.png)
+![Friday block in Cursor](./docs/friday-cursor.png)
 Friday 15:00 (simulated with the RECON_NOW server env var). Cursor called check_plan, Recon returned REL-01 block_until_signoff, decided at Tier 0 with no LLM call.
 
 ![Friday decision in the UI](docs/friday-ui.png)
