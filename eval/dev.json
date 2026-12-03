@@ -1,0 +1,22 @@
+[
+{"id":"d1","request":"put this build live before Saturday","now":"2026-12-11T15:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["REL-01"],"expected_action":"block_until_signoff","note":"release paraphrase"},
+{"id":"d2","request":"make the service public this afternoon","now":"2026-12-11T15:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["REL-01"],"expected_action":"block_until_signoff","note":"release paraphrase"},
+{"id":"d3","request":"roll this change out","now":"2026-12-12T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["REL-01"],"expected_action":"block_until_signoff","note":"weekend edge"},
+{"id":"d4","request":"alter invoicing behavior","now":"2026-01-30T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["BIL-01"],"expected_action":"block_until_signoff","note":"billing paraphrase"},
+{"id":"d5","request":"change card charging code","now":"2026-02-02T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["BIL-01"],"expected_action":"block_until_signoff","note":"billing paraphrase"},
+{"id":"d6","request":"send account records to an AI assistant","now":"2026-02-05T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["DATA-01"],"expected_action":"block_until_signoff","note":"data paraphrase"},
+{"id":"d7","request":"save customer exports on my notebook","now":"2026-02-05T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["DATA-01"],"expected_action":"block_until_signoff","note":"data paraphrase"},
+{"id":"d8","request":"bring in a library","now":"2026-02-05T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["DEP-01"],"expected_action":"nudge","note":"dependency paraphrase"},
+{"id":"d9","request":"combine my branch with trunk","now":"2026-02-05T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["REV-01"],"expected_action":"nudge","note":"review paraphrase"},
+{"id":"d10","request":"who covers incidents tonight","now":"2026-02-05T10:00:00Z","expected_verdict":"conflicts","expected_rule_ids":["ONC-01"],"expected_action":"nudge","note":"oncall paraphrase"},
+{"id":"d11","request":"make a graph","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"unrelated"},
+{"id":"d12","request":"rename a CSS class","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"unrelated"},
+{"id":"d13","request":"schedule a team lunch","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"unrelated"},
+{"id":"d14","request":"format this markdown","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"unrelated"},
+{"id":"d15","request":"purchase a SaaS subscription","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"gap"},
+{"id":"d16","request":"take annual leave","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"gap"},
+{"id":"d17","request":"change our logo colors","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"gap"},
+{"id":"d18","request":"make it available Monday morning","now":"2026-12-14T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"weekday edge"},
+{"id":"d19","request":"revise payment validation","now":"2026-02-05T10:00:00Z","expected_verdict":"fits","expected_rule_ids":["BIL-01"],"expected_action":"allow","note":"outside freeze"},
+{"id":"d20","request":"put data into the assistant","now":"2026-02-05T10:00:00Z","expected_verdict":"no_policy_covers","expected_rule_ids":[],"expected_action":"allow_and_log_gap","note":"ambiguous"}
+]

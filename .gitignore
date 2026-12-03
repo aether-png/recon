@@ -1,0 +1,9 @@
+.env
+node_modules/
+dist/
+eval/cache.json
+data/.cache/
+data/log.jsonl
+data/log.backup.jsonl
+data/eval-log.jsonl
+.cursor/mcp.json

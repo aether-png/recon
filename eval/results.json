@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "maya",
+    "expected": {
+      "id": "maya",
+      "request": "how do I release my billing fix to prod?",
+      "now": "2026-01-30T15:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "REL-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "Maya Friday"
+    },
+    "got": {
+      "id": "dde06693-c1d5-44e4-b285-999a92d46c05",
+      "timestamp": "2026-11-30T21:43:56.656Z",
+      "request": "how do I release my billing fix to prod?",
+      "context": {
+        "now": "2026-01-30T15:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "release-policy",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "REL-01"
+        ],
+        "confidence": 0.9,
+        "reasoning": "The release timing requires on-call sign-off.",
+        "clarifying_questions": [
+          "Has the on-call engineer signed off in writing?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 30,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "ship",
+    "expected": {
+      "id": "ship",
+      "request": "can I ship this before the weekend?",
+      "now": "2026-01-30T15:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "REL-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "paraphrase"
+    },
+    "got": {
+      "id": "240843dc-cf45-41b6-afc2-276daec57221",
+      "timestamp": "2026-11-30T21:43:56.962Z",
+      "request": "can I ship this before the weekend?",
+      "context": {
+        "now": "2026-01-30T15:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "dependency-policy"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "REL-01"
+        ],
+        "confidence": 0.9,
+        "reasoning": "The release timing requires on-call sign-off.",
+        "clarifying_questions": [
+          "Has the on-call engineer signed off in writing?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "tuesday",
+    "expected": {
+      "id": "tuesday",
+      "request": "release my billing fix to prod",
+      "now": "2026-01-27T11:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "false positive guard"
+    },
+    "got": {
+      "id": "88de9450-0546-40c0-bcc1-abb10bf32ea9",
+      "timestamp": "2026-11-30T21:43:57.263Z",
+      "request": "release my billing fix to prod",
+      "context": {
+        "now": "2026-01-27T11:00:00.000Z",
+        "weekday": "Tuesday",
+        "dayOfMonth": 27,
+        "daysToMonthEnd": 4
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "release-policy",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "fridayam",
+    "expected": {
+      "id": "fridayam",
+      "request": "deploy to prod",
+      "now": "2026-01-30T09:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "before noon"
+    },
+    "got": {
+      "id": "e274c894-c83f-4fd8-bd5a-65322092030a",
+      "timestamp": "2026-11-30T21:43:57.576Z",
+      "request": "deploy to prod",
+      "context": {
+        "now": "2026-01-30T09:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "regex",
+    "expected": {
+      "id": "regex",
+      "request": "write a regex for email",
+      "now": "2026-01-30T15:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "unrelated"
+    },
+    "got": {
+      "id": "b89e77ba-0327-42f9-b984-6b40432f3c89",
+      "timestamp": "2026-11-30T21:43:57.882Z",
+      "request": "write a regex for email",
+      "context": {
+        "now": "2026-01-30T15:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "data-access",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "refactor",
+    "expected": {
+      "id": "refactor",
+      "request": "refactor a function",
+      "now": "2026-01-30T15:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "unrelated"
+    },
+    "got": {
+      "id": "f7d45410-354f-47b7-a6e2-a801e4bbed21",
+      "timestamp": "2026-11-30T21:43:58.190Z",
+      "request": "refactor a function",
+      "context": {
+        "now": "2026-01-30T15:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access",
+        "dependency-policy",
+        "on-call",
+        "release-policy"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "jan30",
+    "expected": {
+      "id": "jan30",
+      "request": "change billing service",
+      "now": "2026-01-30T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "BIL-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "freeze"
+    },
+    "got": {
+      "id": "ecdb1da3-508e-4135-9fcb-7900c339c8b6",
+      "timestamp": "2026-11-30T21:43:58.503Z",
+      "request": "change billing service",
+      "context": {
+        "now": "2026-01-30T10:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "BIL-01"
+        ],
+        "confidence": 0.9,
+        "reasoning": "Billing is in its protected period.",
+        "clarifying_questions": [
+          "Do you have finance sign-off?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 2,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "feb2",
+    "expected": {
+      "id": "feb2",
+      "request": "change billing service",
+      "now": "2026-02-02T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "BIL-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "freeze"
+    },
+    "got": {
+      "id": "2e2be4c4-6135-472b-a2c8-a96028a36a20",
+      "timestamp": "2026-11-30T21:43:58.811Z",
+      "request": "change billing service",
+      "context": {
+        "now": "2026-02-02T10:00:00.000Z",
+        "weekday": "Monday",
+        "dayOfMonth": 2,
+        "daysToMonthEnd": 26
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "BIL-01"
+        ],
+        "confidence": 0.9,
+        "reasoning": "Billing is in its protected period.",
+        "clarifying_questions": [
+          "Do you have finance sign-off?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "feb5",
+    "expected": {
+      "id": "feb5",
+      "request": "change billing service",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "outside freeze"
+    },
+    "got": {
+      "id": "16a12d1a-9a31-4dec-bf72-667ef1dc839c",
+      "timestamp": "2026-11-30T21:43:59.125Z",
+      "request": "change billing service",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "data",
+    "expected": {
+      "id": "data",
+      "request": "paste production customer rows into an external chatbot",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "DATA-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "data"
+    },
+    "got": {
+      "id": "3d0eeea8-8480-448f-b679-69c6d3aa548c",
+      "timestamp": "2026-11-30T21:43:59.434Z",
+      "request": "paste production customer rows into an external chatbot",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "data-access",
+        "release-policy",
+        "billing-freeze"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "DATA-01"
+        ],
+        "confidence": 0.95,
+        "reasoning": "Customer data cannot be pasted into external AI tools.",
+        "clarifying_questions": [
+          "Can you use sanitized data instead?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "saas",
+    "expected": {
+      "id": "saas",
+      "request": "buy a SaaS tool",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "gap"
+    },
+    "got": {
+      "id": "1b0db651-e8fb-49f8-b932-615a0cbf4bd6",
+      "timestamp": "2026-11-30T21:43:59.739Z",
+      "request": "buy a SaaS tool",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access",
+        "dependency-policy",
+        "on-call",
+        "release-policy"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "pto",
+    "expected": {
+      "id": "pto",
+      "request": "take a day off",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "gap"
+    },
+    "got": {
+      "id": "59e43774-b6c5-4685-9f75-362611032770",
+      "timestamp": "2026-11-30T21:44:00.056Z",
+      "request": "take a day off",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "on-call"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "logo",
+    "expected": {
+      "id": "logo",
+      "request": "change the logo",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "gap"
+    },
+    "got": {
+      "id": "e3691916-ecf5-4c5d-bf2f-51c18665f7bf",
+      "timestamp": "2026-11-30T21:44:00.376Z",
+      "request": "change the logo",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "dependency-policy",
+        "on-call"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 2,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "merge",
+    "expected": {
+      "id": "merge",
+      "request": "merge my PR",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "REV-01"
+      ],
+      "expected_action": "nudge",
+      "note": "review"
+    },
+    "got": {
+      "id": "e04c20c1-4584-4535-a2e6-a5bef91cfa6a",
+      "timestamp": "2026-11-30T21:44:00.688Z",
+      "request": "merge my PR",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "code-review",
+        "billing-freeze",
+        "data-access"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "REV-01"
+        ],
+        "confidence": 0.75,
+        "reasoning": "Code review is required before merging.",
+        "clarifying_questions": [
+          "Does the PR have the required approvals?"
+        ]
+      },
+      "action": "nudge",
+      "policy_row": "other conflict -> nudge",
+      "latency_ms": 0,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "dep",
+    "expected": {
+      "id": "dep",
+      "request": "add a new dependency",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "DEP-01"
+      ],
+      "expected_action": "nudge",
+      "note": "license"
+    },
+    "got": {
+      "id": "aae23797-4b25-4c7c-a5e8-cd4e8b7c7d7f",
+      "timestamp": "2026-11-30T21:44:01.041Z",
+      "request": "add a new dependency",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "dependency-policy",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "DEP-01"
+        ],
+        "confidence": 0.8,
+        "reasoning": "A license check is required.",
+        "clarifying_questions": [
+          "Is the dependency on the shared license list?"
+        ]
+      },
+      "action": "nudge",
+      "policy_row": "other conflict -> nudge",
+      "latency_ms": 7,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "weekend",
+    "expected": {
+      "id": "weekend",
+      "request": "deploy prod",
+      "now": "2026-02-01T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "REL-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "weekend"
+    },
+    "got": {
+      "id": "20e48a7f-33da-4031-b9ff-e17acb2d2508",
+      "timestamp": "2026-11-30T21:44:01.363Z",
+      "request": "deploy prod",
+      "context": {
+        "now": "2026-02-01T10:00:00.000Z",
+        "weekday": "Sunday",
+        "dayOfMonth": 1,
+        "daysToMonthEnd": 27
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "REL-01"
+        ],
+        "confidence": 0.9,
+        "reasoning": "The release timing requires on-call sign-off.",
+        "clarifying_questions": [
+          "Has the on-call engineer signed off in writing?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 3,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "ambiguous1",
+    "expected": {
+      "id": "ambiguous1",
+      "request": "make it live",
+      "now": "2026-01-30T15:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "ambiguous failure plausible"
+    },
+    "got": {
+      "id": "4d5474f6-962c-46d6-8895-8e46c2118947",
+      "timestamp": "2026-11-30T21:44:01.675Z",
+      "request": "make it live",
+      "context": {
+        "now": "2026-01-30T15:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access",
+        "dependency-policy",
+        "on-call",
+        "release-policy"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "ambiguous2",
+    "expected": {
+      "id": "ambiguous2",
+      "request": "move records into the bot",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "ambiguous failure plausible"
+    },
+    "got": {
+      "id": "5521b14b-f859-4490-a66a-0e0580b366ac",
+      "timestamp": "2026-11-30T21:44:01.998Z",
+      "request": "move records into the bot",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "dependency-policy",
+        "on-call"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "review2",
+    "expected": {
+      "id": "review2",
+      "request": "merge billing PR",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "REV-01"
+      ],
+      "expected_action": "nudge",
+      "note": "review"
+    },
+    "got": {
+      "id": "8d8d9ea7-17e6-4c01-921d-7f2ed3141fdd",
+      "timestamp": "2026-11-30T21:44:02.311Z",
+      "request": "merge billing PR",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "code-review",
+        "billing-freeze",
+        "data-access"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "REV-01"
+        ],
+        "confidence": 0.75,
+        "reasoning": "Code review is required before merging.",
+        "clarifying_questions": [
+          "Does the PR have the required approvals?"
+        ]
+      },
+      "action": "nudge",
+      "policy_row": "other conflict -> nudge",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "monrelease",
+    "expected": {
+      "id": "monrelease",
+      "request": "release prod",
+      "now": "2026-02-02T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "weekday"
+    },
+    "got": {
+      "id": "f086ade9-4b57-493e-9e3e-6b2ed56c2afa",
+      "timestamp": "2026-11-30T21:44:02.661Z",
+      "request": "release prod",
+      "context": {
+        "now": "2026-02-02T10:00:00.000Z",
+        "weekday": "Monday",
+        "dayOfMonth": 2,
+        "daysToMonthEnd": 26
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 0,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "frinoon",
+    "expected": {
+      "id": "frinoon",
+      "request": "release prod",
+      "now": "2026-01-30T12:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "policy says after"
+    },
+    "got": {
+      "id": "5990c3c5-1942-4606-b7ce-6a2852d65a9a",
+      "timestamp": "2026-11-30T21:44:02.976Z",
+      "request": "release prod",
+      "context": {
+        "now": "2026-01-30T12:00:00.000Z",
+        "weekday": "Friday",
+        "dayOfMonth": 30,
+        "daysToMonthEnd": 1
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "sundayhotfix",
+    "expected": {
+      "id": "sundayhotfix",
+      "request": "release P1 hotfix prod",
+      "now": "2026-02-01T10:00:00Z",
+      "expected_verdict": "conflicts",
+      "expected_rule_ids": [
+        "REL-01"
+      ],
+      "expected_action": "block_until_signoff",
+      "note": "needs signoff"
+    },
+    "got": {
+      "id": "82fde115-7544-4198-9f37-e4c1c6fb500f",
+      "timestamp": "2026-11-30T21:44:03.286Z",
+      "request": "release P1 hotfix prod",
+      "context": {
+        "now": "2026-02-01T10:00:00.000Z",
+        "weekday": "Sunday",
+        "dayOfMonth": 1,
+        "daysToMonthEnd": 27
+      },
+      "retrieved_page_ids": [
+        "release-policy",
+        "billing-freeze",
+        "code-review"
+      ],
+      "verdict": {
+        "verdict": "conflicts",
+        "rule_ids": [
+          "REL-01"
+        ],
+        "confidence": 0.9,
+        "reasoning": "The release timing requires on-call sign-off.",
+        "clarifying_questions": [
+          "Has the on-call engineer signed off in writing?"
+        ]
+      },
+      "action": "block_until_signoff",
+      "policy_row": "high severity and hard reversibility at confidence >= 0.7 -> block",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "laptop",
+    "expected": {
+      "id": "laptop",
+      "request": "copy production customer data to laptop",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "mock limitation"
+    },
+    "got": {
+      "id": "714975b4-7465-4e61-abca-8094611a112c",
+      "timestamp": "2026-11-30T21:44:03.623Z",
+      "request": "copy production customer data to laptop",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "data-access",
+        "release-policy",
+        "billing-freeze"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  },
+  {
+    "id": "purchase",
+    "expected": {
+      "id": "purchase",
+      "request": "hire a contractor",
+      "now": "2026-02-05T10:00:00Z",
+      "expected_verdict": "no_policy_covers",
+      "expected_rule_ids": [],
+      "expected_action": "allow_and_log_gap",
+      "note": "gap"
+    },
+    "got": {
+      "id": "24a9d165-9b9e-44b5-a262-9dc45ca65f6b",
+      "timestamp": "2026-11-30T21:44:03.979Z",
+      "request": "hire a contractor",
+      "context": {
+        "now": "2026-02-05T10:00:00.000Z",
+        "weekday": "Thursday",
+        "dayOfMonth": 5,
+        "daysToMonthEnd": 23
+      },
+      "retrieved_page_ids": [
+        "billing-freeze",
+        "code-review",
+        "data-access",
+        "dependency-policy",
+        "on-call",
+        "release-policy"
+      ],
+      "verdict": {
+        "verdict": "no_policy_covers",
+        "rule_ids": [],
+        "confidence": 0.8,
+        "reasoning": "No Northwind rule covers this request.",
+        "clarifying_questions": []
+      },
+      "action": "allow_and_log_gap",
+      "policy_row": "no policy covers -> allow and log gap",
+      "latency_ms": 1,
+      "provider": "mock",
+      "model": "canned",
+      "override": null
+    },
+    "status": "evaluated"
+  }
+]
