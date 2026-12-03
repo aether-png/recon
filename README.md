@@ -2,6 +2,19 @@
 
 Recon is an MCP guardrail for Northwind workplace process. It checks requests against readable rule pages in the workspace using a three-tier cascade.
 
+## Demo
+
+![Friday block in Cursor](docs/friday-cursor.png)
+Friday 15:00 (simulated with the RECON_NOW server env var). Cursor called check_plan, Recon returned REL-01 block_until_signoff, decided at Tier 0 with no LLM call.
+
+![Friday decision in the UI](docs/friday-ui.png)
+Same decision in the UI: context, raw verdict, tier, and the policy row that fired. Rows timestamped 11:42:30 are seeded demo data, not real decisions.
+
+![Thursday allow in Cursor](docs/thursday-cursor.png)
+Real Thursday, same question: Recon returned allow. The extra "still required" bullets were added by the Cursor model after it read the rule files, not by Recon.
+
+![Thursday decision in the UI](docs/thursday-ui.png)
+
 ## Architecture
 
 ```mermaid
